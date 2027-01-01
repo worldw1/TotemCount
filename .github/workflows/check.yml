@@ -1,0 +1,24 @@
+name: Verify source
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - run: |
+          javac -d build/checks Setting.java checks/SettingTest.java
+          java -ea -cp build/checks dev.worldw1.totemcount.SettingTest
+          gradle clean build
+          sha256sum -c SHA256SUMS
