@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "totemcount",
+  "version": "1.0.0",
+  "name": "TotemCount",
+  "description": "Count carried totems and personal pops per connection with optional chat notices.",
+  "authors": [
+    "worldw1"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.worldw1.totemcount.TotemCount"
+    ]
+  },
+  "contact": {
+    "sources": "https://github.com/worldw1/TotemCount"
+  },
+  "mixins": [
+    "totemcount.mixins.json"
+  ],
+  "icon": "icon.png"
+}

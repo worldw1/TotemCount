@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.worldw1.totemcount.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "Hook"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
