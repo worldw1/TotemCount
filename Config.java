@@ -25,11 +25,14 @@ final class Config {
     }
   }
 
+  private final java.util.Map<String,Integer> cache=new java.util.concurrent.ConcurrentHashMap<>();
+
   int number(String key, int fallback, int min, int max) {
-    try {
-      return Math.clamp(Integer.decode(values.getProperty(key)), min, max);
-    } catch (NumberFormatException e) {
-      return fallback;
-    }
+    Integer known=cache.get(key);
+    if(known!=null)return Math.clamp(known,min,max);
+    if(!values.containsKey(key))return fallback;
+    int value=Setting.parse(values.getProperty(key),fallback,Integer.MIN_VALUE,Integer.MAX_VALUE);
+    cache.put(key,value);
+    return Math.clamp(value,min,max);
   }
 }
