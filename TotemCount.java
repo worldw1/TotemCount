@@ -10,7 +10,7 @@ import net.minecraft.world.item.*;
 
 public final class TotemCount implements ClientModInitializer {
   private static final Config C =
-      new Config("notify", "1", "x", "8", "y", "38", "color", "0x89EBDA");
+      new Config("lowTotems", "2", "notify", "1", "x", "8", "y", "38", "color", "0x89EBDA");
 
   public static int num(String key, int fallback) {
     return C.number(key, fallback, -16777215, 16777215);
@@ -32,6 +32,7 @@ public final class TotemCount implements ClientModInitializer {
           if (p == null || mc.screen != null || mc.options.hideGui || p.isSpectator()) return;
           int x = num("x", 8), y = num("y", 8), color = 0xff000000 | num("color", 0x89EBDA);
           String label = "";
+          if(p.getInventory().countItem(Items.TOTEM_OF_UNDYING)<=num("lowTotems",2))color=0xffff9966;
           label = "Totems " + p.getInventory().countItem(Items.TOTEM_OF_UNDYING) + "  Pops " + pops;
           if (!label.isEmpty()) {
             g.fill(x, y, x + mc.font.width(label) + 8, y + 12, 0xb0101724);
