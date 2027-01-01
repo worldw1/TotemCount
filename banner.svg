@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="160" viewBox="0 0 960 160">
+<rect width="960" height="160" rx="18" fill="#0a1120"/>
+<path d="M550 160L710 18L790 98L840 50L960 160Z" fill="#16354a"/>
+<path d="M650 160L792 54L835 96L891 22L960 90V160Z" fill="#226162"/>
+<g font-family="sans-serif" font-weight="bold"><text x="40" y="54" font-size="17" letter-spacing="3" fill="#89ebda">WORLDW1 / FABRIC 1.21.11</text><text x="38" y="120" font-size="54" fill="white">TotemCount</text></g></svg>
