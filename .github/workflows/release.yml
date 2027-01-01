@@ -1,0 +1,29 @@
+name: Publish Fabric release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml', 'fabric.mod.json', 'SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish versioned artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          n=$(jq -r .name fabric.mod.json)
+          v=$(jq -r .version fabric.mod.json)
+          [[ "$n" == "${GITHUB_REPOSITORY#*/}" && "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "v$v" >/dev/null 2>&1; then exit 0; fi
+          jar="$n-$v.jar"
+          sha256sum -c SHA256SUMS
+          sha256sum "$jar" | grep -Fx -f SHA256SUMS
+          unzip -t "$jar"
+          test "$(unzip -p "$jar" fabric.mod.json | jq -r .version)" = "$v"
+          git archive --format zip --prefix="$n-$v/" -o "$n-$v-source.zip" HEAD -- . ':!*.jar' ':!SHA256SUMS'
+          gh release create "v$v" --target "$GITHUB_SHA" --title "$n $v · Fabric 1.21.11" --notes "Client mod by worldw1. Install with Java 21 and Fabric API. Build verified, gameplay testing pending." "$jar" "$n-$v-source.zip" SHA256SUMS
